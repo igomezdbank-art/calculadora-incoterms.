@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Calculadora de Incoterms</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        label, select, input { display: block; margin: 10px 0; }
+        .resultado { margin-top: 20px; padding: 10px; border: 1px solid #ccc; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Calculadora de Incoterms</h1>
+
+    <label for='incoterm'>Selecciona un Incoterm:</label>
+    <select id='incoterm'>
+        <option value='EXW'>EXW - Ex Works</option>
+        <option value='FOB'>FOB - Free On Board</option>
+        <option value='CIF'>CIF - Cost, Insurance and Freight</option>
+        <option value='DAP'>DAP - Delivered At Place</option>
+        <option value='DDP'>DDP - Delivered Duty Paid</option>
+    </select>
+
+    <label for='valor'>Valor de la mercancía (USD):</label>
+    <input type='number' id='valor' />
+
+    <label for='origen'>País de origen:</label>
+    <input type='text' id='origen' />
+
+    <label for='destino'>País de destino:</label>
+    <input type='text' id='destino' />
+
+    <label for='transporte'>Tipo de transporte:</label>
+    <select id='transporte'>
+        <option value='maritimo'>Marítimo</option>
+        <option value='aereo'>Aéreo</option>
+        <option value='terrestre'>Terrestre</option>
+    </select>
+
+    <button onclick='calcular()'>Calcular</button>
+
+    <div class='resultado' id='resultado'></div>
+
+    <script>
+        function calcular() {
+            const incoterm = document.getElementById('incoterm').value;
+            const valor = parseFloat(document.getElementById('valor').value);
+            const origen = document.getElementById('origen').value;
+            const destino = document.getElementById('destino').value;
+            const transporte = document.getElementById('transporte').value;
+
+            let costos = 0;
+            let responsabilidades = '';
+
+            switch (incoterm) {
+                case 'EXW':
+                    costos = valor * 0.05;
+                    responsabilidades = 'El comprador asume todos los costos y riesgos desde el punto de origen.';
+                    break;
+                case 'FOB':
+                    costos = valor * 0.10;
+                    responsabilidades = 'El vendedor cubre hasta el embarque en puerto de origen. El comprador asume desde allí.';
+                    break;
+                case 'CIF':
+                    costos = valor * 0.15;
+                    responsabilidades = 'El vendedor cubre transporte y seguro hasta el puerto de destino.';
+                    break;
+                case 'DAP':
+                    costos = valor * 0.20;
+                    responsabilidades = 'El vendedor entrega en destino, sin pagar aranceles.';
+                    break;
+                case 'DDP':
+                    costos = valor * 0.25;
+                    responsabilidades = 'El vendedor asume todos los costos y riesgos hasta la entrega final, incluyendo aranceles.';
+                    break;
+            }
+
+            document.getElementById('resultado').innerHTML =
+                `<strong>Resumen:</strong><br>
+                Incoterm: ${incoterm}<br>
+                País origen: ${origen}<br>
+                País destino: ${destino}<br>
+                Transporte: ${transporte}<br>
+                Costos estimados: USD ${costos.toFixed(2)}<br>
+                Responsabilidades: ${responsabilidades}`;
+        }
+    </script>
+</body>
+</html>
